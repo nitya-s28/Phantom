@@ -1,0 +1,24 @@
+PHANTOM Enhanced - changes
+
+1. Animated A* teaching mode (F2 during gameplay)
+   - Freezes gameplay while the search is shown tile by tile.
+   - Blue: expanded/explored tiles.
+   - Gold: frontier tiles waiting to be expanded.
+   - Green: final shortest path.
+   - Shows f(n) = g(n) + h(n) and search progress.
+   - F2 or ESC resumes gameplay. F1's instant debug view remains available.
+
+2. Start-screen difficulty selector
+   - LEFT/RIGHT cycles Easy, Normal, Hard.
+   - Easy: 0.78x Phantom speed, 7-second head start.
+   - Normal: 1.00x speed, 4-second head start.
+   - Hard: 1.22x speed, 2.5-second head start.
+   - All modes use the same A* algorithm.
+
+3. Presentation expanded with two slides explaining the live demo and difficulty selector.
+4. Project report, prompt history and README updated to document the additions.
+
+Validation notes:
+- Python syntax compilation passed.
+- A* step-generator consistency was checked against astar() on 20 generated mazes.
+- Full Pygame end-to-end tests could not be run in this environment because pygame is not installed and package installation is unavailable here. Install dependencies using: pip install -r requirements.txt

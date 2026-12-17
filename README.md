@@ -1,227 +1,112 @@
-# 👻 PHANTOM
-### A 2D Horror-Survival Game Powered by A* Heuristic Search
+# PHANTOM
 
-PHANTOM is a 2D horror-survival game developed using **Python and Pygame**, where players must escape a randomly generated dark maze while being hunted by an AI-controlled enemy.
+A 2D horror-survival game in Python + Pygame. You are trapped in a dark, procedurally
+generated maze. Find the **3 access cards** to unlock the exit and escape - while the
+**Phantom**, an enemy driven by **A\* heuristic search**, hunts you down.
 
-The objective is simple: collect three hidden access cards, unlock the exit, and escape before the Phantom catches you.
+## Install and run in VS Code
 
-What makes PHANTOM different is its enemy AI. The Phantom uses the **A* (A-Star) heuristic search algorithm** to continuously calculate the shortest available route to the player's current position, navigating around walls and adapting to the player's movements.
+1. Install **Python 3.9 or newer** (https://www.python.org/downloads/) and **VS Code** with the
+   **Python** extension (publisher: Microsoft).
+2. In VS Code: **File > Open Folder...** and choose the `phantom_game` folder.
+3. Open a terminal (**Terminal > New Terminal**) and create a virtual environment:
 
-Every playthrough generates a new, solvable maze, making each escape attempt different.
+   | OS | Commands |
+   |----|----------|
+   | Windows (PowerShell) | `python -m venv .venv` then `.venv\Scripts\Activate.ps1` |
+   | macOS / Linux | `python3 -m venv .venv` then `source .venv/bin/activate` |
 
----
+   (If VS Code asks "use this environment for the workspace?", click **Yes**. If PowerShell blocks
+   activation, run `Set-ExecutionPolicy -Scope Process RemoteSigned` first.)
+4. Install the dependency:
+   ```
+   pip install -r requirements.txt
+   ```
+5. Run the game - either press **F5** (choose *PHANTOM: play*), or in the terminal:
+   ```
+   python main.py
+   ```
+   Optional: `python main.py 1234` replays the maze for seed 1234 (handy for demos).
 
-## 🎮 Game Features
+**Troubleshooting:** if `pip` fails on a very new Python version, use Python 3.11 or 3.12. No sound?
+The game still runs fine (sound is optional and never crashes the game). Press **M** to toggle mute.
 
-- **Procedural Maze Generation:** A new randomized maze is generated every time you start or restart.
-- **A*-Powered Enemy AI:** The Phantom uses heuristic search to find the shortest path to the player.
-- **Dynamic Difficulty:** Choose between Easy, Normal, and Hard modes.
-- **Animated A* Visualization:** Watch the algorithm explore the maze tile by tile using the F2 teaching mode.
-- **Instant Debug View:** Visualize explored tiles and the selected path using F1.
-- **Progressive Enemy Speed:** The Phantom becomes faster as you collect access cards.
-- **Horror Atmosphere:** Flashlight effects, darkness, fog, glowing objectives, heartbeat sounds, and ambient audio.
-- **Game State Management:** Start, pause, restart, victory, and game-over screens.
-- **Automated Testing:** Maze generation, pathfinding, collision detection, and gameplay flow are tested.
-
----
-
-## 🧠 How the AI Works
-
-The Phantom uses the A* heuristic search algorithm to find the shortest path from its current position to the player's position.
-
-Its evaluation function is:
-
-\[
-f(n) = g(n) + h(n)
-\]
-
-Where:
-
-- **g(n):** Actual cost of reaching the current tile from the starting tile.
-- **h(n):** Estimated remaining distance to the player, calculated using Manhattan distance.
-- **f(n):** Estimated total cost of the path through that tile.
-
-A* prioritizes tiles with the lowest f(n), balancing the distance already travelled with the estimated distance remaining.
-
-The algorithm guarantees a shortest path in the game's four-direction grid, and the Phantom cannot travel through walls.
-
-### A* Demonstration
-
-- **F1:** Instantly displays the explored tiles and chosen path.
-- **F2:** Freezes gameplay and animates the A* search step by step.
-  - Blue: Explored tiles
-  - Gold: Frontier tiles awaiting exploration
-  - Green: Final shortest path
-
----
-
-## ⚙️ Technologies Used
-
-- Python 3.9+
-- Pygame
-- A* Heuristic Search
-- Manhattan Distance Heuristic
-- Procedural Maze Generation
-- Breadth-First Search (for level generation and validation)
-- Python `heapq` priority queue
-
----
-
-## 🚀 Installation and Setup
-
-### Prerequisites
-
-- Python 3.9 or newer
-- Visual Studio Code (recommended)
-- Git (optional)
-
-### Step 1: Clone the Repository
-
-```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
-```
-
-Alternatively, download the repository as a ZIP file and extract it.
-
-### Step 2: Open the Project
-
-Open VS Code and select:
-
-`File → Open Folder → phantom_game`
-
-### Step 3: Create a Virtual Environment
-
-**Windows (PowerShell):**
-
-```bash
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-```
-
-**macOS / Linux:**
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-```
-
-### Step 4: Install Dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### Step 5: Launch the Game
-
-```bash
-python main.py
-```
-
-You can also press **F5** in VS Code and select the PHANTOM launch configuration.
-
-To generate a reproducible maze using a specific seed:
-
-```bash
-python main.py 1234
-```
-
----
-
-## 🕹️ How to Play
-
-### Objective
-
-1. Navigate through the dark maze.
-2. Locate and collect all three glowing gold access cards.
-3. Avoid the Phantom as it hunts you down.
-4. Once all three cards are collected, the exit turns green.
-5. Reach the exit to win!
-
-**Watch out:** The Phantom becomes faster with every card collected. If it touches you, the game ends.
-
-### Controls
+## Controls
 
 | Key | Action |
-|---|---|
-| W / A / S / D | Move |
-| Arrow Keys | Move |
-| ENTER | Start / Confirm |
-| LEFT / RIGHT | Select difficulty on the main menu |
-| ESC | Pause / Resume |
-| R | Restart with a new maze |
-| M | Mute / Unmute |
-| F1 | Instant A* debug visualization |
-| F2 | Animated A* demonstration |
-| Q | Return to main menu from pause or end screens |
+|-----|--------|
+| WASD / Arrow keys | Move |
+| ESC | Pause / resume (quit from the start screen) |
+| R | New maze (restart) |
+| M | Mute / unmute |
+| F1 | A* debug view (instant explored tiles + path) |
+| F2 | **Animated A* demo** - freezes gameplay, explores tile by tile, then draws the shortest path |
+| Q | Back to main menu (from pause / end screens) |
+| ENTER | Start / confirm |
+| LEFT / RIGHT on menu | Select Easy / Normal / Hard |
 
-### Difficulty Modes
+## Difficulty selector
 
-| Mode | Phantom Speed | Head Start |
-|---|---:|---:|
-| Easy | 0.78× | 7 seconds |
-| Normal | 1.00× | 4 seconds |
-| Hard | 1.22× | 2.5 seconds |
+Choose a mode on the start screen with **LEFT / RIGHT** before pressing ENTER:
 
-All difficulty modes use the same A* algorithm. Only the Phantom's speed and initial grace period change.
+- **Easy:** Phantom is slower and waits 7 seconds before hunting.
+- **Normal:** balanced speed and a 4-second head start.
+- **Hard:** Phantom is faster and waits only 2.5 seconds.
 
----
+## How to play
 
-## 📁 Project Structure
+1. Find the three glowing gold **access cards**. The HUD shows a live counter (`CARDS n/3`).
+2. Every card you take makes the Phantom **faster** (95 -> 108 -> 122 -> 135 px/s; you move at 150).
+3. With all three cards the exit door turns **green**. Reach it to win.
+4. If the Phantom touches you, it's game over. Red eyes in the dark, a heartbeat, a flickering torch
+   and a red screen edge warn you that it is close.
 
-| File | Description |
-|---|---|
-| `main.py` | Game entry point |
-| `config.py` | Game settings and constants |
-| `maze.py` | Procedural maze generation |
-| `pathfinding.py` | A* search implementation |
-| `level.py` | Objective placement and level validation |
-| `controls.py` | Keyboard input handling |
-| `entities.py` | Player, Phantom, cards, and exit |
-| `game.py` | Main game loop and state management |
-| `ui.py` | Menus, HUD, and game screens |
-| `effects.py` | Lighting, fog, and visual effects |
-| `render.py` | Maze and game rendering |
-| `audio.py` | Synthesized sound effects |
-| `test_levels.py` | Maze and pathfinding tests |
-| `test_game.py` | Gameplay and state tests |
+## The AI (for presentations)
 
----
+The Phantom uses **A\* search** (`pathfinding.py`, `astar()`), commented step by step:
 
-## 🧪 Testing
+* `f(n) = g(n) + h(n)` - `g` = steps taken so far, `h` = **Manhattan distance** to the player (the heuristic).
+* A priority queue always expands the tile with the lowest `f`, so the search is pulled toward the player
+  instead of flooding the whole maze. The heuristic never over-estimates, so the path is **always the shortest**.
+* Only walkable neighbour tiles are ever generated, so the path can **never go through a wall**.
+* **Continuous re-planning** (`entities.py`, `Phantom.update`): A\* re-runs at every tile centre *and* every
+  0.12 s mid-corridor, so the Phantom reacts as you move - it can even turn around inside a corridor.
+* **Difficulty scaling:** `Phantom.speed_for(cards)` raises its speed with each card collected.
+* Press **F1** in game: blue tiles = tiles A\* examined, orange line = the path chosen.
 
-PHANTOM includes automated tests to verify the reliability of its gameplay and AI.
+## Procedural generation
 
-Key results from the project report:
+`maze.py` carves a new maze with a randomised depth-first search (a spanning tree, so every floor tile is
+connected) and removes a few walls to create loops. `level.py` then places the exit, cards and Phantom using
+real path distances and **validates** the level (connected floor, no overlaps, A\* paths exist between the
+player and every card, the exit and the Phantom). Invalid levels are discarded and regenerated.
 
-- 300 randomly generated mazes tested, all valid and unique.
-- A* returned shortest paths matching breadth-first search distances.
-- 20,000 random movement inputs tested without wall clipping.
-- 40 consecutive restarts completed successfully.
-- Phantom successfully navigated around walls and adapted to player movement.
+## Project structure
 
-Run the tests using:
+| File | Purpose |
+|------|---------|
+| `main.py` | Entry point |
+| `config.py` | All tunable numbers and colours |
+| `maze.py` | Maze grid and procedural generation |
+| `pathfinding.py` | **A\* search** (+ BFS used only for level generation/validation) |
+| `level.py` | Object placement and level validation |
+| `controls.py` | Keyboard input -> movement direction |
+| `entities.py` | Player (smooth movement + collision), **Phantom (A\* enemy)**, Card, Exit |
+| `game.py` | Game manager: states, update loop, lighting composition |
+| `ui.py` | Start screen, HUD, banners, pause / game-over / victory screens |
+| `effects.py`, `render.py` | Lighting, fog, vignette, particles, maze textures |
+| `audio.py` | Sound effects synthesised in code (no asset files) |
+| `test_levels.py`, `test_game.py` | Automated tests |
 
-```bash
-python test_levels.py
-python test_game.py
+## Tests
+
 ```
+python test_levels.py     # 200+ random mazes: solvable, unique, A* optimal, collision, Phantom wall-safe
+python test_game.py       # full game flow: menu, pause, pickups, unlock, win, lose, 40 restarts, bot runs
+```
+Both run headless (no window or sound device needed).
 
-Both test scripts can run without opening the game window or requiring an audio device.
+## Tuning
 
----
-
-## 🔮 Future Enhancements
-
-- Additional enemy behaviours such as patrolling and hearing-based detection.
-- Multiple floors and increasingly complex mazes.
-- Flashlight battery management and additional pickups.
-- Persistent high-score system.
-- Additional environmental challenges.
-
----
-
-## 👥 Project
-
-**PHANTOM — A 2D Horror-Survival Game Driven by A* Search**
-
-Developed using Python and Pygame as an Artificial Intelligence project demonstrating heuristic search, procedural generation, and intelligent pathfinding in an interactive game environment.
+Edit `config.py`: Phantom speed (`PHANTOM_BASE_SPEED`, `PHANTOM_SPEED_PER_CARD`), head start
+(`PHANTOM_GRACE`), maze size (`MAZE_W`, `MAZE_H`, odd numbers), darkness (`AMBIENT_DARKNESS`), flashlight size.
